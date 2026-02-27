@@ -1,0 +1,62 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      // Removed 'const' from here
+      debugShowCheckedModeBanner: false,
+      home: HomePage(),
+    );
+  }
+}
+
+class HomePage extends StatefulWidget {
+  const HomePage({super.key});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  String message = 'Hello, World!';
+  void changeMessage() {
+    setState(() {
+      message = 'You clicked the button!';
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('My First App'),
+        centerTitle: true,
+        elevation: 22,
+        leading: IconButton(
+          onPressed: () {},
+          icon: const Icon(Icons.menu, size: 22),
+        ),
+        actions: [
+          IconButton(onPressed: () {}, icon: Icon(Icons.search, size: 22)),
+          IconButton(
+            onPressed: () {},
+            icon: Icon(Icons.notifications, size: 22),
+          ),
+        ],
+      ),
+      body: Center(child: Text(message, style: TextStyle(fontSize: 24))),
+      floatingActionButton: FloatingActionButton(
+        onPressed: changeMessage,
+        child: const Icon(Icons.refresh),
+      ),
+      backgroundColor: Colors.grey[200],
+    );
+  }
+}
